@@ -298,6 +298,17 @@ textarea.inp{min-height:260px;resize:vertical;font:15px/1.6 "Space Mono",monospa
 .card .sb.now{box-shadow:2px 2px 0 var(--sh,var(--amber))}
 @media(max-width:760px){.tb.now{box-shadow:3px 3px 0 var(--mc,var(--amber))}}
 </style>
+<style>
+/* practice stats at 2/3 size; menu picture smaller and kept below the title */
+@media(min-width:761px){
+ .dashb .stats{gap:10px}
+ .dashb .stat{width:76px;padding:6px 4px 4px;border-radius:6px;box-shadow:0 3px 0 var(--ink)}
+ .dashb .stat b{font-size:18px}
+ .dashb .stat span{font-size:11px}
+ .dashb .cup{margin:0 0 -4px auto;min-width:0}
+ .dashb .cup img{width:100px;height:86px}
+}
+</style>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -309,6 +320,7 @@ const MCOL={americano:'#7b4f32',cafelatte:'#c99f72',matcha:'#8db36a',hotlatte:'#
 const OLDSTK={'iced-americano':'americano',espresso:'americano',chemex:'americano',takeout:'americano',latte:'hotlatte','layered-latte':'cafelatte','matcha-latte':'matcha','mocha-frappe':'mocha',chocolate:'mocha',tiramisu:'mocha'};
 const MODES={follow:['따라치기','#fffacb','일반 타자연습'],initial:['앞글자','#ffdee2','중요단어 앞글자만 보이게 타자연습'],blank:['빈칸','#e6fff9','중요단어 빈칸 타자연습']};
 const WORD=/[0-9A-Za-zÀ-ɏͰ-ϿЀ-ӿㄱ-ㆎ가-힣]/;
+const TYPED=/[.,?!:"“”„‟″()（）？！，：]/;const FW={'（':'(','）':')','？':'?','！':'!','，':',','：':':'};const tnorm=c=>/[“”„‟″]/.test(c)?'"':FW[c]||c;const AUTO=/\{:[^}\n]*\}/g;
 const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const dayKey=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -444,7 +456,7 @@ function renderSettings(first){const sc=ov.querySelector('.mc')?.parentElement?o
  <div><div class="lab">연습할 섹션 <span class="hand">## 소제목으로 나눴어요</span></div><div class="secl">${secs.length?secs.map((s,i)=>{const off=D.disabled.has(s.id);const k=D.kw.filter(x=>s.text.includes(x)).length;return`<label><input type="checkbox" data-act="sec" data-id="${s.id}" ${off?'':'checked'}><span class="t ${off?'off':''}">${String(i+1).padStart(2,'0')}  ${esc(s.title)}</span><small class="mono">${off?'건너뜀':s.text.length.toLocaleString()+'자 · 핵심어 '+k}</small></label>`}).join(''):'<label><span class="t off">읽을 수 있는 본문이 없어요</span></label>'}</div></div>
  <div><div class="lab">핵심어 <span class="hand">굵은 글씨에서 자동으로 골랐어요</span></div><div class="kws">${D.kw.map((k,i)=>`<span class="pill" style="--p:${PAL[i%PAL.length]}">${esc(k)}<button data-act="kwdel" data-i="${i}" aria-label="${esc(k)} 지우기">✕</button></span>`).join('')}<input class="kwin" id="kwIn" placeholder="+ 추가하고 Enter" autocomplete="off"></div></div>
  <div><div class="lab">기본 연습 모드 <span class="hand">카드 누르면 바꿀 수 있어요</span></div><div class="modes">${Object.entries(MODES).map(([k,v])=>`<button class="mode" data-act="smode" data-m="${k}" aria-pressed="${D.mode===k}">${v[2]}</button>`).join('')}</div></div>
- <div class="opts">${[['punct','문장부호 자동 입력'],['code','코드 블록 포함'],['strict','띄어쓰기 엄격하게']].map(([k,l])=>`<button class="tg" data-act="opt" data-o="${k}" aria-pressed="${!!D.opts[k]}"><i></i>${l}</button>`).join('')}</div>
+ <div class="opts">${[['punct','문장부호 자동 입력'],['code','코드 블록 포함']].map(([k,l])=>`<button class="tg" data-act="opt" data-o="${k}" aria-pressed="${!!D.opts[k]}"><i></i>${l}</button>`).join('')}</div>
  <div class="mf"><span class="grow mono">섹션 ${on.length}개 · 핵심어 ${D.kw.length}개 · 약 ${chars.toLocaleString()}자</span><span class="err" id="sErr"></span><button class="btn" data-act="close">취소</button><button class="btn dark" data-act="save">${D.isNew?'생성하기':'저장하기'}</button></div></div>`;
  ov.innerHTML=html;if(ov.hidden){ov.hidden=false;document.body.style.overflow='hidden'}if(first){ov.scrollTop=0;$('#fTitle').focus({preventScroll:true})}else ov.scrollTop=sc}
 function saveDraft(){const r=parse(D.raw,D.opts,D.file);const on=r.sections.filter(s=>!D.disabled.has(s.id));if(!on.length){$('#sErr').textContent='섹션을 하나 이상 골라주세요.';return}
@@ -471,7 +483,7 @@ function buildPractice(){document.body.classList.add('prc');const p=P.post;$('#a
  <h1 class="ptitle">${esc(p.title)}</h1>
  <div class="d2"><div class="stats"><div class="stat"><b id="sC">0</b><span>타/분</span></div><div class="stat hi"><b id="sA">100%</b><span>정확도</span></div><div class="stat"><b id="sT">00:00</b><span>시간</span></div><div class="stat"><b id="sS">1/1</b><span>섹션</span></div></div><div class="cup" id="cup"><img id="cupI" alt=""><span class="sr" id="cupL"></span></div></div>
  <div class="segs" id="segs"></div>
- <div class="hints"><button class="key kb" data-act="hint" title="키보드: Tab">다음 글자 힌트 (Tab)</button><button class="key kb" data-act="next" title="키보드: Ctrl + Enter">다음 섹션 (Ctrl + Enter)</button><button class="key kb" data-act="exit" title="키보드: Esc">나가기 (Esc)</button><span class="grow hand">${p.opts?.punct===false?'문장부호도 직접 쳐요':'문장부호는 자동으로 채워져요'}</span></div>
+ <div class="hints"><button class="key kb" data-act="hint" title="키보드: Tab">다음 글자 힌트 (Tab)</button><button class="key kb" data-act="next" title="키보드: Ctrl + Enter">다음 섹션 (Ctrl + Enter)</button><button class="key kb" data-act="exit" title="키보드: Esc">나가기 (Esc)</button><span class="grow hand">${p.opts?.punct===false?'문장부호도 직접 쳐요':'띄어쓰기와 . , ? ! : " ( ) 는 직접 쳐요 · 나머지 기호는 자동'}</span></div>
  <div class="mb"><button class="btn" data-act="hint">힌트</button><button class="btn" data-act="next">다음 섹션 →</button></div></section>
  <div class="prac" id="prac"><aside class="toc" id="toc"></aside><section class="tcol" id="tcol"><div class="fade t"></div><div class="txt" id="txt"></div><div class="fade b"></div><p class="hnote hand">치는 만큼 위로 스르륵 ↑</p></section>
  <textarea id="inp" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="타자 입력칸"></textarea><button class="tap" id="tap" data-act="focus">여기를 누르고 치기 시작</button><div class="res" id="res" hidden></div></div>`;
@@ -486,13 +498,14 @@ function buildPractice(){document.body.classList.add('prc');const p=P.post;$('#a
  $('#tcol').addEventListener('mousedown',e=>{if(!e.target.closest('button')){e.preventDefault();focusInp()}});
  clearInterval(P.tick);P.tick=setInterval(()=>{if(P&&P.t0)showStats()},500);sizePrac()}
 function focusInp(){const i=$('#inp');i&&i.focus({preventScroll:true})}
-function loadSection(si,drill){const p=P.post;P.si=si;P.drill=drill||null;const sec=drill||P.secs[si];const opts={punct:p.opts?.punct!==false,strict:!!p.opts?.strict};P.opts=opts;
+function loadSection(si,drill){const p=P.post;P.si=si;P.drill=drill||null;const sec=drill||P.secs[si];const opts={punct:p.opts?.punct!==false,strict:true};P.opts=opts;
  const t=sec.text;const inCode=new Uint8Array(t.length);for(const[a,b]of sec.code||[])inCode.fill(1,a,b);
+ const auto=new Uint8Array(t.length);for(const m of t.matchAll(AUTO))auto.fill(1,m.index,m.index+m[0].length);for(let i=0;i<t.length;i++)if(inCode[i])auto[i]=0;
  const seq=[];let exp='';
- for(let i=0;i<t.length;i++){const ch=t[i];
+ for(let i=0;i<t.length;i++){const ch=t[i];if(auto[i])continue;
   if(ch==='\n'){if(seq.length&&exp[exp.length-1]!==' '){seq.push(i);exp+=' '}continue}
   if(ch===' '||ch===' '){if(seq.length&&exp[exp.length-1]!==' '){seq.push(i);exp+=' '}continue}
-  if(WORD.test(ch)||inCode[i]||!opts.punct){seq.push(i);exp+=ch}}
+  if(WORD.test(ch)||inCode[i]||!opts.punct){seq.push(i);exp+=ch}else if(TYPED.test(ch)){seq.push(i);exp+=tnorm(ch)}}
  while(exp.endsWith(' ')){exp=exp.slice(0,-1);seq.pop()}
  const kws=p.kw||[];const rg=kwRanges(t,kws);const kc=new Int16Array(t.length).fill(-1);const kf=new Uint8Array(t.length);for(const r of rg){kc.fill(r.c,r.s,r.e);kf[r.s]=1}
  const prevT=new Int32Array(t.length);let last=-1,q=0;for(let i=0;i<t.length;i++){if(seq[q]===i){prevT[i]=-2;last=q;q++}else prevT[i]=last}
@@ -516,8 +529,8 @@ function renderText(){const p=P.post;const mode=p.mode||'follow';let h='';
  if(P.drill)h=one(null,-1);else P.secs.forEach((s,i)=>h+=one(s,i));
  $('#txt').innerHTML=h;P.spans=[...$('#abody').children];P.st=new Array(P.t.length).fill('')}
 function match(U){const{exp,opts}=P;const res=[];const tc=[];res.tc=tc;let p=0;
- for(let k=0;k<U.length&&p<exp.length;k++){const c=U[k];let e=exp[p];
-  if(opts.punct&&!WORD.test(c)&&c!==' '&&(WORD.test(e)||e===' '))continue;
+ for(let k=0;k<U.length&&p<exp.length;k++){const c=tnorm(U[k]);let e=exp[p];
+  if(opts.punct&&!WORD.test(c)&&!TYPED.test(c)&&c!==' '&&(WORD.test(e)||e===' '))continue;
   if(!opts.strict){if(e===' '&&c!==' '){res[p]='ok';tc[p]=' ';p++;if(p>=exp.length)break;e=exp[p]}else if(c===' '&&e!==' ')continue}
   res[p]=c===e?'ok':'bad';tc[p]=c;p++}
  return res}
