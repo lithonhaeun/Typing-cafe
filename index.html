@@ -309,6 +309,25 @@ textarea.inp{min-height:260px;resize:vertical;font:15px/1.6 "Space Mono",monospa
  .dashb .cup img{width:100px;height:86px}
 }
 </style>
+<style>
+/* wide screens: use more of the window */
+@media(min-width:1400px){.wrap{max-width:min(1760px,94vw)}}
+/* narrower TOC; scrollbar on its left edge */
+.prac{grid-template-columns:minmax(210px,290px) minmax(0,1fr)}
+@media(min-width:761px){.toc{direction:rtl;padding:6px 16px 40px 12px}.toc>*{direction:ltr}}
+@media(max-width:900px){.prac{grid-template-columns:minmax(190px,240px) minmax(0,1fr)}}
+/* typing text size follows the zoom buttons */
+.txt{font-size:calc(22px * var(--fz,1));max-width:44em}
+@media(max-width:900px){.txt{font-size:calc(20px * var(--fz,1))}}
+@media(max-width:760px){.txt{font-size:calc(18px * var(--fz,1))}}
+.zoomw{position:sticky;top:6px;height:0;z-index:4;display:flex;justify-content:flex-end;align-items:flex-start;max-width:calc(968px * var(--fz,1))}
+@media(max-width:900px){.zoomw{max-width:calc(880px * var(--fz,1))}}
+.zoom{display:flex;align-items:center;gap:6px;padding:5px 6px 7px;background:var(--bg);border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--mc,var(--amber))}
+.zoom .key{min-width:34px;height:28px;padding:0 6px;font-size:14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.zoom .key:disabled{opacity:.35;cursor:default}
+.zoom sub,.zoom sup{font-size:11px;line-height:0}
+.zoom span{font-size:11px;min-width:34px;text-align:center;color:var(--mute)}
+</style>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -478,14 +497,14 @@ const strokes=ch=>{const c=ch.charCodeAt(0)-0xAC00;if(c<0||c>11171)return 1;cons
 function startPractice(p,k){const secs=secsOf(p);if(!secs.length)return;const g=prog(p);
  if(g.complete&&k==null){p.prog={};p.doneAt=null}
  const si=k??prog(p).cur;closeModal();P={post:p,secs,si,drill:null};p.last=Date.now();touch(p);history.replaceState(null,'',location.pathname+location.search);buildPractice();loadSection(si)}
-function buildPractice(){document.body.classList.add('prc');const p=P.post;$('#app').style.setProperty('--mc',MCOL[menuOf(p)]);const m=MODES[p.mode]||MODES.follow;
+function buildPractice(){document.body.classList.add('prc');const p=P.post;$('#app').style.setProperty('--mc',MCOL[menuOf(p)]);$('#app').style.setProperty('--fz',FZ);const m=MODES[p.mode]||MODES.follow;
  $('#app').innerHTML=`<section class="dashb"><div class="d1"><button class="crumb mono" data-act="exit">← ${esc((p.cats||[]).join(' › ')||'홈')} › ${esc(p.title)}</button></div>
  <h1 class="ptitle">${esc(p.title)}</h1>
  <div class="d2"><div class="stats"><div class="stat"><b id="sC">0</b><span>타/분</span></div><div class="stat hi"><b id="sA">100%</b><span>정확도</span></div><div class="stat"><b id="sT">00:00</b><span>시간</span></div><div class="stat"><b id="sS">1/1</b><span>섹션</span></div></div><div class="cup" id="cup"><img id="cupI" alt=""><span class="sr" id="cupL"></span></div></div>
  <div class="segs" id="segs"></div>
  <div class="hints"><button class="key kb" data-act="hint" title="키보드: Tab">다음 글자 힌트 (Tab)</button><button class="key kb" data-act="next" title="키보드: Ctrl + Enter">다음 섹션 (Ctrl + Enter)</button><button class="key kb" data-act="exit" title="키보드: Esc">나가기 (Esc)</button><span class="grow hand">${p.opts?.punct===false?'문장부호도 직접 쳐요':'띄어쓰기와 . , ? ! : " ( ) 는 직접 쳐요 · 나머지 기호는 자동'}</span></div>
  <div class="mb"><button class="btn" data-act="hint">힌트</button><button class="btn" data-act="next">다음 섹션 →</button></div></section>
- <div class="prac" id="prac"><aside class="toc" id="toc"></aside><section class="tcol" id="tcol"><div class="fade t"></div><div class="txt" id="txt"></div><div class="fade b"></div><p class="hnote hand">치는 만큼 위로 스르륵 ↑</p></section>
+ <div class="prac" id="prac"><aside class="toc" id="toc"></aside><section class="tcol" id="tcol"><div class="zoomw"><div class="zoom" role="group" aria-label="글자 크기"><button class="key" data-act="fz" data-d="-1" title="글자 작게" aria-label="글자 작게">가<sub>−</sub></button><span class="mono" id="fzL">100%</span><button class="key" data-act="fz" data-d="1" title="글자 크게" aria-label="글자 크게">가<sup>+</sup></button></div></div><div class="fade t"></div><div class="txt" id="txt"></div><div class="fade b"></div><p class="hnote hand">치는 만큼 위로 스르륵 ↑</p></section>
  <textarea id="inp" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="타자 입력칸"></textarea><button class="tap" id="tap" data-act="focus">여기를 누르고 치기 시작</button><div class="res" id="res" hidden></div></div>`;
  const inp=$('#inp');
  inp.addEventListener('compositionstart',()=>{P.comp=true});
@@ -497,8 +516,11 @@ function buildPractice(){document.body.classList.add('prc');const p=P.post;$('#a
  inp.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();hint()}else if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();nextSection()}else if(e.key==='Escape'){e.preventDefault();exitPractice()}});
  $('#tcol').addEventListener('mousedown',e=>{if(!e.target.closest('button')){e.preventDefault();focusInp()}});
  clearInterval(P.tick);P.tick=setInterval(()=>{if(P&&P.t0)showStats()},500);sizePrac()}
+let FZ=1;try{FZ=Math.min(1.6,Math.max(.8,parseFloat(localStorage.getItem('typingcafe.fz'))||1))}catch(e){}
+function setFz(v){FZ=Math.round(Math.min(1.6,Math.max(.8,v))*10)/10;try{localStorage.setItem('typingcafe.fz',String(FZ))}catch(e){}applyFz();if(P){P.lastTop=-1;onInput(true)}}
+function applyFz(){const app=$('#app');if(app)app.style.setProperty('--fz',FZ);const l=$('#fzL');if(l)l.textContent=Math.round(FZ*100)+'%';document.querySelectorAll('[data-act=fz]').forEach(b=>b.disabled=(+b.dataset.d<0&&FZ<=.8)||(+b.dataset.d>0&&FZ>=1.6))}
 function focusInp(){const i=$('#inp');i&&i.focus({preventScroll:true})}
-function loadSection(si,drill){const p=P.post;P.si=si;P.drill=drill||null;const sec=drill||P.secs[si];const opts={punct:p.opts?.punct!==false,strict:true};P.opts=opts;
+function loadSection(si,drill){const p=P.post;applyFz();P.si=si;P.drill=drill||null;const sec=drill||P.secs[si];const opts={punct:p.opts?.punct!==false,strict:true};P.opts=opts;
  const t=sec.text;const inCode=new Uint8Array(t.length);for(const[a,b]of sec.code||[])inCode.fill(1,a,b);
  const auto=new Uint8Array(t.length);for(const m of t.matchAll(AUTO))auto.fill(1,m.index,m.index+m[0].length);for(let i=0;i<t.length;i++)if(inCode[i])auto[i]=0;
  const seq=[];let exp='';
@@ -605,6 +627,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(
  case'jump':if(P){if(!P.drill&&P.n&&P.n<P.exp.length)saveProg(false);loadSection(+a.dataset.k)}break;
  case'hint':hint();break;
  case'next':nextSection();break;
+ case'fz':setFz(FZ+(+a.dataset.d)*.1);focusInp();break;
  case'exit':exitPractice();break;
  case'login':openAuth('login');break;
  case'authmode':openAuth(a.dataset.m);break;
