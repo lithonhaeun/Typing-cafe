@@ -8,7 +8,7 @@
 <meta name="claude:search" content="A cafe-themed typing-practice study site for memorizing your own notes: upload or paste a Markdown blog post, split it by headings, and type it through while untyped text stays gray and typed text turns black. Pastel blue striped awning, rounded menu-card tiles with shadows in the chosen drink colour, and a drink picture that builds from ingredients to a finished cup as progress grows. Modes for plain copy typing, first-letter hints and keyword blanks.">
 <link rel="icon" href="menu/americano.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Noto+Sans+KR:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Gaegu&family=Noto+Sans+KR:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a study notebook at a cafe table, calm and tidy
    IDEA: the UX case-study sheet: black boxed labels on a dashed spine, pastel tags, handwritten margin notes
@@ -140,14 +140,14 @@ textarea.inp{min-height:260px;resize:vertical;font:15px/1.6 "Space Mono",monospa
 .crumb{font-size:14px;color:var(--mute);text-align:left;min-height:32px}
 .crumb:hover{color:var(--ink)}
 .d1r{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
-.d2{display:flex;align-items:flex-end;gap:28px;flex-wrap:wrap}.d2 .ptitle{flex:1 1 260px}
+.d2{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap}.ptitle{margin:-4px 0 -6px}
 .ptitle{margin:0;font-size:clamp(30px,4.4vw,50px);line-height:1.08;letter-spacing:-1.5px;word-break:keep-all;text-wrap:balance}
 .now{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}.now .hand{font-size:19px;color:var(--note)}
 .nows{display:inline-flex;align-items:center;gap:4px;background:var(--ink);color:var(--bg);padding:2px 10px;font-weight:700;font-size:15px}
 .caret{display:inline-block;width:2px;height:17px;background:var(--amber);animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .stats{display:flex;gap:14px}
-.cup{display:flex;align-items:flex-end;justify-content:center;min-width:120px;margin:-30px 0 -6px}
+.cup{display:flex;align-items:flex-end;justify-content:flex-end;min-width:120px;margin:-60px 0 -6px auto}
 .cup img{width:150px;height:130px;object-fit:contain}.cup img.pop{animation:pop .5s ease-out}
 .cup .hand{font-size:18px;line-height:1.1;color:var(--ink)}.cup small{font-size:11px;color:var(--faint);white-space:nowrap}
 @keyframes pop{0%{transform:scale(.5) rotate(-10deg);opacity:.3}70%{transform:scale(1.12) rotate(3deg)}100%{transform:none}}
@@ -212,7 +212,7 @@ textarea.inp{min-height:260px;resize:vertical;font:15px/1.6 "Space Mono",monospa
 @media(max-width:900px){.prac{grid-template-columns:minmax(210px,280px) minmax(0,1fr)}.tl li{flex-wrap:wrap}.br{flex-direction:row;flex-wrap:wrap;border-left:0;padding-left:0}.stat{width:92px}.stat b{font-size:21px}.txt{font-size:20px}}
 @media(max-width:760px){
  .dashb{padding:16px;gap:14px}
- .d2{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}.d2 .stats{grid-column:1/-1;order:3}.cup{min-width:0;margin:0}.cup img{width:72px;height:66px}
+ .d2{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px}.d2 .stats{order:1}.cup{order:2;min-width:0;margin:0}.cup img{width:64px;height:60px}
  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}.stat{width:auto;padding:6px 2px 5px}.stat b{font-size:17px}.stat span{font-size:11px}
  .seg small{display:none}.hints{display:none}.mb{display:flex}
  .prac{display:flex;flex-direction:column;height:calc(100svh - 70px);margin-top:22px}
@@ -226,8 +226,6 @@ textarea.inp{min-height:260px;resize:vertical;font:15px/1.6 "Space Mono",monospa
  .rstats{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
-<div class="cobble" aria-hidden="true"></div>
-<style>.cobble{height:30px;background:light-dark(#e3d8c4,#2e2a23);background-image:radial-gradient(ellipse 17px 9px at 50% 50%,light-dark(#cfc2aa,#3c362d) 92%,transparent 100%),radial-gradient(ellipse 17px 9px at 50% 50%,light-dark(#d6caB3,#36312a) 92%,transparent 100%);background-size:40px 15px,40px 15px;background-position:0 0,20px 7.5px;border-top:1px solid var(--hair)}</style>
 <footer class="foot"><span class="mono">TYPE TO REMEMBER</span><span class="mono">typing cafe · by lithonhaeun</span></footer>
 
 <style>
@@ -241,13 +239,9 @@ textarea.inp{min-height:260px;resize:vertical;font:15px/1.6 "Space Mono",monospa
 </style>
 <style>
 @font-face{font-family:'RIDIBatang';src:url('fonts/RIDIBatang.woff2') format('woff2');font-weight:normal;font-display:swap}
-@font-face{font-family:'Cafe24Dongdong';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_twelve@1.1/Cafe24Dongdong.woff') format('woff');font-weight:normal;font-display:swap}
-/* fonts: typing text in RIDIBatang; titles keep their face; everything else Cafe24Dongdong */
-body,button,input,textarea,.mono,.hand,.pill,.key,.stat b,.seg small,.pct,.x,.kwin,textarea.inp,.stages .ar,.c-date,.crumb{font-family:'Cafe24Dongdong',"Noto Sans KR",system-ui,sans-serif}
-.card h3,.ptitle,.mh h2,.rc h3,.up h2,.empty h3{font-family:"Noto Sans KR",system-ui,sans-serif}
+/* fonts: only the typing text uses RIDIBatang; everything else keeps the original faces */
 .txt,.txt .ts h2{font-family:'RIDIBatang',"Noto Serif KR",serif}
 .txt .code{font-family:"Space Mono",ui-monospace,monospace}
-.foot .mono{letter-spacing:.08em}
 </style>
 <style>
 .top{position:relative}
@@ -264,6 +258,45 @@ body,button,input,textarea,.mono,.hand,.pill,.key,.stat b,.seg small,.pct,.x,.kw
 .toast{position:fixed;left:50%;bottom:24px;translate:-50% 20px;z-index:40;padding:12px 20px;border:1.5px solid var(--ink);background:var(--bg);box-shadow:4px 4px 0 var(--ink);opacity:0;pointer-events:none;transition:opacity .2s,translate .2s;font-size:15px}
 .toast.on{opacity:1;translate:-50% 0}
 @media(max-width:640px){.acct{position:static;justify-content:center;margin-top:10px}}
+</style>
+<style>
+/* keep tags, buttons and margin notes from being squeezed by long titles */
+.pill,.startp,.btn,.key,.x{flex-shrink:0}
+.c-head>div:first-child{flex:1 1 auto}
+.mtoc .hand{flex:none;white-space:nowrap}
+.mtoc li{min-width:0}.mtoc .sb{flex:0 1 auto;min-width:0}
+.mh>div:first-child{flex:1 1 auto}
+</style>
+<style>
+.kb{cursor:pointer;min-height:32px;padding:3px 12px;font-size:12px;transition:transform .08s,box-shadow .08s}
+.kb:hover{background:#fffacb;color:#000}
+.kb:active{transform:translateY(3px);box-shadow:0 0 0 var(--ink)}
+</style>
+<style>
+/* keyword tags beside the current section stay inside the TOC column */
+.tl li{min-width:0}
+.tl li{flex-wrap:wrap}
+.br{flex:1 1 130px;min-width:130px;max-width:100%}
+.br .pill{display:block;flex-shrink:1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:default}
+.kwrow .pill{max-width:70vw;overflow:hidden;text-overflow:ellipsis;display:block}
+.kws .pill{max-width:100%;white-space:normal}
+</style>
+<style>
+/* progress bars in the awning palette: pastel blue fill, striped blue for the section being typed */
+.bar>i{background:#a9c6e6}
+.seg .bar>i{background:#a9c6e6}
+.seg.on .bar>i{background:repeating-linear-gradient(-45deg,#9cbbdd 0 7px,#d4e3f3 7px 14px);background-size:20px 20px;animation:stripe 1.2s linear infinite}
+@keyframes stripe{to{background-position:20px 0}}
+.seg.on small{color:var(--ink)}
+.pct{color:#5f80a8}
+</style>
+<style>
+/* shadows follow the chosen menu colour (--mc in practice, --sh on cards) */
+.tb.now{box-shadow:5px 5px 0 var(--mc,var(--amber))}
+.tap{box-shadow:4px 4px 0 var(--mc,var(--amber))}
+.rc .btn.dark{box-shadow:4px 4px 0 var(--mc,var(--amber))}
+.card .sb.now{box-shadow:2px 2px 0 var(--sh,var(--amber))}
+@media(max-width:760px){.tb.now{box-shadow:3px 3px 0 var(--mc,var(--amber))}}
 </style>
 <script>
 {
@@ -308,7 +341,7 @@ function frontMatter(raw){const m=raw.match(/^﻿?---[ \t]*\n([\s\S]*?)\n---[ \t
   else{const li=line.match(/^\s*-\s+(.*)$/);if(li&&key){if(!Array.isArray(o[key]))o[key]=o[key]?[o[key]]:[];o[key].push(unq(li[1].trim()))}}}
  return[o,raw.slice(m[0].length)]}
 function inl(s,kw){s=s.replace(/<!--[\s\S]*?-->/g,'').replace(/\{%[\s\S]*?%\}/g,'').replace(/\{\{[\s\S]*?\}\}/g,'').replace(/!\[[^\]]*\]\([^)]*\)/g,'').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/\[([^\]]+)\]\[[^\]]*\]/g,'$1')
- .replace(/(\*\*|__)(?=\S)([\s\S]*?\S)\1/g,(m,a,t)=>{kw&&kw.push(t.replace(/[`*_~]/g,'').trim());return t}).replace(/~~([^~]+)~~/g,'$1').replace(/`([^`]+)`/g,'$1')
+ .replace(/(\*\*|__)(?=\S)([\s\S]*?\S)\1/g,(m,a,t)=>{kw&&kw.push(t.replace(/[`*_~]/g,'').trim().replace(/^[\s:：;,.·\-–—]+|[\s:：;,.·\-–—]+$/g,''));return t}).replace(/~~([^~]+)~~/g,'$1').replace(/`([^`]+)`/g,'$1')
  .replace(/(^|[^\w*])\*(?=\S)([^*]*?\S)\*/g,'$1$2').replace(/(^|[^\w])_(?=\S)([^_]*?\S)_(?=[^\w]|$)/g,'$1$2').replace(/<\/?[a-zA-Z][^>]*>/g,'').replace(/\\([\\`*_{}\[\]()#+\-.!|])/g,'$1')
  .replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&amp;/g,'&');
  return s.replace(/[ \t ]+/g,' ').trim()}
@@ -350,6 +383,7 @@ function kwRanges(text,kws){const ord=kws.map((k,i)=>[k,i]).filter(x=>x[0]).sort
  for(const[k,ci]of ord){let from=0,at;while((at=text.indexOf(k,from))>=0){let free=true;for(let j=at;j<at+k.length;j++)if(taken[j]){free=false;break}if(free){taken.fill(1,at,at+k.length);out.push({s:at,e:at+k.length,c:ci})}from=at+k.length}}
  return out.sort((a,b)=>a.s-b.s)}
 const secKws=(p,s)=>(p.kw||[]).filter(k=>s.text.includes(k));
+const kwLabel=k=>String(k).replace(/^[\s:：;,.·\-–—]+|[\s:：;,.·\-–—]+$/g,'')||k;
 
 /* ---------- progress ---------- */
 function prog(p){const secs=secsOf(p);const pr=p.prog||{};let tot=0,got=0,done=0,accs=[];let cur=-1;
@@ -432,11 +466,12 @@ const strokes=ch=>{const c=ch.charCodeAt(0)-0xAC00;if(c<0||c>11171)return 1;cons
 function startPractice(p,k){const secs=secsOf(p);if(!secs.length)return;const g=prog(p);
  if(g.complete&&k==null){p.prog={};p.doneAt=null}
  const si=k??prog(p).cur;closeModal();P={post:p,secs,si,drill:null};p.last=Date.now();touch(p);history.replaceState(null,'',location.pathname+location.search);buildPractice();loadSection(si)}
-function buildPractice(){document.body.classList.add('prc');const p=P.post;const m=MODES[p.mode]||MODES.follow;
+function buildPractice(){document.body.classList.add('prc');const p=P.post;$('#app').style.setProperty('--mc',MCOL[menuOf(p)]);const m=MODES[p.mode]||MODES.follow;
  $('#app').innerHTML=`<section class="dashb"><div class="d1"><button class="crumb mono" data-act="exit">← ${esc((p.cats||[]).join(' › ')||'홈')} › ${esc(p.title)}</button></div>
- <div class="d2"><h1 class="ptitle">${esc(p.title)}</h1><div class="stats"><div class="stat"><b id="sC">0</b><span>타/분</span></div><div class="stat hi"><b id="sA">100%</b><span>정확도</span></div><div class="stat"><b id="sT">00:00</b><span>시간</span></div><div class="stat"><b id="sS">1/1</b><span>섹션</span></div></div><div class="cup" id="cup"><img id="cupI" alt=""><span class="sr" id="cupL"></span></div></div>
+ <h1 class="ptitle">${esc(p.title)}</h1>
+ <div class="d2"><div class="stats"><div class="stat"><b id="sC">0</b><span>타/분</span></div><div class="stat hi"><b id="sA">100%</b><span>정확도</span></div><div class="stat"><b id="sT">00:00</b><span>시간</span></div><div class="stat"><b id="sS">1/1</b><span>섹션</span></div></div><div class="cup" id="cup"><img id="cupI" alt=""><span class="sr" id="cupL"></span></div></div>
  <div class="segs" id="segs"></div>
- <div class="hints"><span class="key">Tab</span>다음 글자 힌트 · <span class="key">Ctrl</span>+<span class="key">Enter</span>다음 섹션 · <span class="key">Esc</span>나가기<span class="grow hand">${p.opts?.punct===false?'문장부호도 직접 쳐요':'문장부호는 자동으로 채워져요'}</span></div>
+ <div class="hints"><button class="key kb" data-act="hint" title="키보드: Tab">다음 글자 힌트 (Tab)</button><button class="key kb" data-act="next" title="키보드: Ctrl + Enter">다음 섹션 (Ctrl + Enter)</button><button class="key kb" data-act="exit" title="키보드: Esc">나가기 (Esc)</button><span class="grow hand">${p.opts?.punct===false?'문장부호도 직접 쳐요':'문장부호는 자동으로 채워져요'}</span></div>
  <div class="mb"><button class="btn" data-act="hint">힌트</button><button class="btn" data-act="next">다음 섹션 →</button></div></section>
  <div class="prac" id="prac"><aside class="toc" id="toc"></aside><section class="tcol" id="tcol"><div class="fade t"></div><div class="txt" id="txt"></div><div class="fade b"></div><p class="hnote hand">치는 만큼 위로 스르륵 ↑</p></section>
  <textarea id="inp" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="타자 입력칸"></textarea><button class="tap" id="tap" data-act="focus">여기를 누르고 치기 시작</button><div class="res" id="res" hidden></div></div>`;
@@ -467,9 +502,9 @@ function loadSection(si,drill){const p=P.post;P.si=si;P.drill=drill||null;const 
  if(innerWidth<=760){const pr=$('#prac');scrollTo({top:pr.getBoundingClientRect().top+scrollY-6})}focusInp();if(document.activeElement!==inp)$('#tap').hidden=false}
 function renderToc(){const p=P.post;const cur=P.si;const ks=secKws(p,P.secs[cur]);
  let h=`<div class="divd"><span class="pill dash" style="--p:#f3e6ff">목차 · ${P.secs.length} sections</span><i></i></div><ol class="tl">`;
- P.secs.forEach((s,i)=>{const pr=p.prog?.[s.id];const now=i===cur;h+=`<li><i class="dot"></i><button class="tb ${now?'now':pr?.done?'done':''}" data-act="jump" data-k="${i}">${esc(s.title)}</button>${pr?.done&&!now?`<span class="ck mono">✓ ${pr.acc}%</span>`:''}${now&&ks.length?`<div class="br">${ks.slice(0,5).map(k=>`<span class="pill" style="--p:${PAL[p.kw.indexOf(k)%PAL.length]}">${esc(k)}</span>`).join('')}${ks.length>5?`<span class="more">+${ks.length-5}</span>`:''}</div>`:''}</li>`;
+ P.secs.forEach((s,i)=>{const pr=p.prog?.[s.id];const now=i===cur;h+=`<li><i class="dot"></i><button class="tb ${now?'now':pr?.done?'done':''}" data-act="jump" data-k="${i}">${esc(s.title)}</button>${pr?.done&&!now?`<span class="ck mono">✓ ${pr.acc}%</span>`:''}${now&&ks.length?`<div class="br">${ks.slice(0,5).map(k=>`<span class="pill" title="${esc(kwLabel(k))}" style="--p:${PAL[p.kw.indexOf(k)%PAL.length]}">${esc(kwLabel(k))}</span>`).join('')}${ks.length>5?`<span class="more">+${ks.length-5}</span>`:''}</div>`:''}</li>`;
   if(now)h+=`<li class="tnote hand">↑ 지금 여기, 핵심어 ${ks.length}개</li>`});
- h+=`</ol><div class="kwrow">${ks.map(k=>`<span class="pill" style="--p:${PAL[p.kw.indexOf(k)%PAL.length]}">${esc(k)}</span>`).join('')}</div>`;
+ h+=`</ol><div class="kwrow">${ks.map(k=>`<span class="pill" title="${esc(kwLabel(k))}" style="--p:${PAL[p.kw.indexOf(k)%PAL.length]}">${esc(kwLabel(k))}</span>`).join('')}</div>`;
  const toc=$('#toc');toc.innerHTML=h;const nb=toc.querySelector('.tb.now');if(nb){if(innerWidth<=760)nb.parentElement.scrollIntoView({block:'nearest',inline:'start'});else toc.scrollTop=Math.max(0,nb.offsetTop-120)}}
 function staticHtml(s,cls){const p=P.post;const mode=p.mode||'follow';const masked=mode!=='follow'&&cls==='fut';const rg=kwRanges(s.text,p.kw||[]);let h='',at=0;
  for(const r of rg){h+=esc(s.text.slice(at,r.s));const w=s.text.slice(r.s,r.e);if(masked&&mode==='initial')h+=`<span class="k">${esc(w[0])}</span><span class="k m">${esc(w.slice(1))}</span>`;else h+=`<span class="k ${masked?'m':''}">${esc(w)}</span>`;at=r.e}
@@ -530,7 +565,7 @@ function finishSection(){const p=P.post;showStats();const drill=P.drill;if(!dril
  P.drillSrc=!drill?wrongSentences():P.drillSrc;$('#res').hidden=false;$('#tap').hidden=true;$('#inp').blur();renderToc();
  setTimeout(()=>{const b=$('#res [data-primary]');b&&b.focus({preventScroll:true})},50)}
 function nextSection(){if(!P)return;const p=P.post;if(P.drill){loadSection(P.si);return}let i=P.secs.findIndex((s,k)=>k>P.si&&!p.prog?.[s.id]?.done);if(i<0)i=P.si+1;if(i>=P.secs.length){exitPractice();return}loadSection(i)}
-function exitPractice(){if(!P)return;document.body.classList.remove('prc');clearInterval(P.tick);if(!P.drill&&P.n&&P.n<P.exp.length)saveProg(false);clearTimeout(progT);touch(P.post);P=null;render();scrollTo(0,0);flushPend()}
+function exitPractice(){if(!P)return;document.body.classList.remove('prc');$('#app').style.removeProperty('--mc');clearInterval(P.tick);if(!P.drill&&P.n&&P.n<P.exp.length)saveProg(false);clearTimeout(progT);touch(P.post);P=null;render();scrollTo(0,0);flushPend()}
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act;
@@ -540,7 +575,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(
  case'repick':D.replacing=true;$('#fileIn').click();break;
  case'paste':openPaste();break;
  case'pasteGo':{const v=$('#pasteIn').value;if(!v.trim()){$('#pErr').textContent='붙여넣은 글이 없어요.';return}const d=newDraft(v,'');closeModal();openSettings(d)}break;
- case'sample':{closeModal();openSettings(newDraft(SAMPLE,'2026-12-06-ip-routing.md (예시 글)'))}break;
+ case'sample':{closeModal();openSettings(newDraft(SAMPLE,'애국가.md (예시 글)'))}break;
  case'open':openChoice(a.dataset.id);break;
  case'close':closeModal();break;
  case'start':startPractice(CP);break;
@@ -636,30 +671,38 @@ async function submitAuth(f){const m=f.dataset.m;const em=$('#aEmail').value.tri
 function toast(msg){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=msg;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),4000)}
 
 const SAMPLE=`---
-title: "[IP Routing]"
-categories: [MAJOR, Computer network]
-date: 2026-12-06
+title: "애국가"
+categories: [EXAMPLE, 노래]
+date: 2026-12-11
 ---
 
-## 라우팅이란
+## 1절
 
-**라우팅**은 패킷이 출발지에서 목적지까지 갈 경로를 정하는 과정이다. 각 라우터는 전체 경로를 다 알지 못하고, 패킷을 다음 라우터에 넘기는 일만 한다. 이렇게 한 칸씩 넘어가는 단위를 **홉**이라고 한다.
+**동해 물**과 **백두산**이 마르고 닳도록
+하느님이 보우하사 우리나라 만세
+**무궁화** 삼천리 화려 강산
+대한 사람 대한으로 길이 보전하세
 
-## 라우팅 테이블
+## 2절
 
-라우터는 목적지 IP 주소를 보고 **라우팅 테이블**에서 다음 홉을 찾는다. 테이블의 각 항목은 **목적지 네트워크**, **넥스트 홉**, **출력 인터페이스**로 이루어진다. 패킷이 도착하면 라우터는 목적지 주소와 각 항목의 네트워크 주소를 비교한다.
+**남산** 위에 저 **소나무** 철갑을 두른 듯
+바람 서리 불변함은 우리 기상일세
+무궁화 삼천리 화려 강산
+대한 사람 대한으로 길이 보전하세
 
-## 최장 접두사 일치
+## 3절
 
-일치하는 항목이 여러 개면 **서브넷 마스크**가 가장 긴, 즉 가장 구체적인 항목을 고른다. 이를 **최장 접두사 일치**라고 한다. 어떤 항목과도 맞지 않으면 **기본 경로**로 보낸다.
+**가을 하늘** 공활한데 높고 구름 없이
+**밝은 달**은 우리 가슴 **일편단심**일세
+무궁화 삼천리 화려 강산
+대한 사람 대한으로 길이 보전하세
 
-## 정적 vs 동적 라우팅
+## 4절
 
-**정적 라우팅**은 관리자가 경로를 직접 입력한다. 작은 네트워크에서는 단순하고 예측하기 쉽다. **동적 라우팅**은 라우터끼리 경로 정보를 자동으로 주고받아서, 링크가 끊기면 스스로 새 경로를 찾는다.
-
-## 라우팅 프로토콜
-
-네트워크 안에서 쓰는 **IGP**에는 거리 벡터 방식의 **RIP**과 링크 상태 방식의 **OSPF**가 있다. 서로 다른 자율 시스템 사이에서는 **BGP**를 쓴다.
+이 **기상**과 이 맘으로 **충성**을 다하여
+괴로우나 즐거우나 **나라 사랑**하세
+무궁화 삼천리 화려 강산
+대한 사람 대한으로 길이 보전하세
 `;
 function awning(){const el=$('#awning');if(!el)return;const W=Math.max(320,el.clientWidth||innerWidth);const sm=W<640;const s=sm?38:56,sh=sm?56:86,vh=sm?22:32,r=s/2,H=sh+vh+r+12;el.style.setProperty('--ah',H+'px');
  const c=W/2,tk=.92,t=x=>c+(x-c)*tk,B='#a9c6e6',C='#f7f0e3',B2='#9cbbdd',C2='#ece3d2';const n=Math.ceil(W/s)+1;const x0s=-(n*s-W)/2;let slope='',val='',sh2='',top='';
