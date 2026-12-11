@@ -317,16 +317,16 @@ textarea.inp{min-height:260px;resize:vertical;font:15px/1.6 "Space Mono",monospa
 @media(min-width:761px){.toc{direction:rtl;padding:6px 16px 40px 12px}.toc>*{direction:ltr}}
 @media(max-width:900px){.prac{grid-template-columns:minmax(190px,240px) minmax(0,1fr)}}
 /* typing text size follows the zoom buttons */
-.txt{font-size:calc(22px * var(--fz,1));max-width:44em}
+.txt{font-size:calc(22px * var(--fz,1));max-width:44em;margin-left:auto;margin-right:auto}
 @media(max-width:900px){.txt{font-size:calc(20px * var(--fz,1))}}
 @media(max-width:760px){.txt{font-size:calc(18px * var(--fz,1))}}
-.zoomw{position:sticky;top:6px;height:0;z-index:4;display:flex;justify-content:flex-end;align-items:flex-start;max-width:calc(968px * var(--fz,1))}
-@media(max-width:900px){.zoomw{max-width:calc(880px * var(--fz,1))}}
-.zoom{display:flex;align-items:center;gap:6px;padding:5px 6px 7px;background:var(--bg);border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--mc,var(--amber))}
-.zoom .key{min-width:34px;height:28px;padding:0 6px;font-size:14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.zoom{display:inline-flex;align-items:center;gap:6px;margin-left:4px;padding-left:12px;border-left:1px dashed var(--line)}
+.zoom .zl{font-size:12px;color:var(--mute)}
+.zoom .key{min-width:34px;height:28px;padding:0 6px;font-size:14px;font-weight:700;cursor:pointer}
 .zoom .key:disabled{opacity:.35;cursor:default}
 .zoom sub,.zoom sup{font-size:11px;line-height:0}
-.zoom span{font-size:11px;min-width:34px;text-align:center;color:var(--mute)}
+.zoom #fzL{font-size:11px;min-width:34px;text-align:center;color:var(--mute)}
+@media(max-width:760px){.hints{display:flex;justify-content:flex-end;padding-top:0;border-top:0}.hints .kb,.hints .grow{display:none}.zoom{margin:0;padding:0;border:0}}
 </style>
 <script>
 {
@@ -502,9 +502,9 @@ function buildPractice(){document.body.classList.add('prc');const p=P.post;$('#a
  <h1 class="ptitle">${esc(p.title)}</h1>
  <div class="d2"><div class="stats"><div class="stat"><b id="sC">0</b><span>타/분</span></div><div class="stat hi"><b id="sA">100%</b><span>정확도</span></div><div class="stat"><b id="sT">00:00</b><span>시간</span></div><div class="stat"><b id="sS">1/1</b><span>섹션</span></div></div><div class="cup" id="cup"><img id="cupI" alt=""><span class="sr" id="cupL"></span></div></div>
  <div class="segs" id="segs"></div>
- <div class="hints"><button class="key kb" data-act="hint" title="키보드: Tab">다음 글자 힌트 (Tab)</button><button class="key kb" data-act="next" title="키보드: Ctrl + Enter">다음 섹션 (Ctrl + Enter)</button><button class="key kb" data-act="exit" title="키보드: Esc">나가기 (Esc)</button><span class="grow hand">${p.opts?.punct===false?'문장부호도 직접 쳐요':'띄어쓰기와 . , ? ! : " ( ) 는 직접 쳐요 · 나머지 기호는 자동'}</span></div>
+ <div class="hints"><button class="key kb" data-act="hint" title="키보드: Tab">다음 글자 힌트 (Tab)</button><button class="key kb" data-act="next" title="키보드: Ctrl + Enter">다음 섹션 (Ctrl + Enter)</button><button class="key kb" data-act="exit" title="키보드: Esc">나가기 (Esc)</button><span class="zoom" role="group" aria-label="글자 크기"><span class="zl">글자 크기</span><button class="key" data-act="fz" data-d="-1" title="글자 작게" aria-label="글자 작게">가<sub>−</sub></button><span class="mono" id="fzL">100%</span><button class="key" data-act="fz" data-d="1" title="글자 크게" aria-label="글자 크게">가<sup>+</sup></button></span><span class="grow hand">${p.opts?.punct===false?'문장부호도 직접 쳐요':'띄어쓰기 · . , ? ! : " ( ) 직접, 나머지 기호 자동'}</span></div>
  <div class="mb"><button class="btn" data-act="hint">힌트</button><button class="btn" data-act="next">다음 섹션 →</button></div></section>
- <div class="prac" id="prac"><aside class="toc" id="toc"></aside><section class="tcol" id="tcol"><div class="zoomw"><div class="zoom" role="group" aria-label="글자 크기"><button class="key" data-act="fz" data-d="-1" title="글자 작게" aria-label="글자 작게">가<sub>−</sub></button><span class="mono" id="fzL">100%</span><button class="key" data-act="fz" data-d="1" title="글자 크게" aria-label="글자 크게">가<sup>+</sup></button></div></div><div class="fade t"></div><div class="txt" id="txt"></div><div class="fade b"></div><p class="hnote hand">치는 만큼 위로 스르륵 ↑</p></section>
+ <div class="prac" id="prac"><aside class="toc" id="toc"></aside><section class="tcol" id="tcol"><div class="fade t"></div><div class="txt" id="txt"></div><div class="fade b"></div><p class="hnote hand">치는 만큼 위로 스르륵 ↑</p></section>
  <textarea id="inp" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="타자 입력칸"></textarea><button class="tap" id="tap" data-act="focus">여기를 누르고 치기 시작</button><div class="res" id="res" hidden></div></div>`;
  const inp=$('#inp');
  inp.addEventListener('compositionstart',()=>{P.comp=true});
@@ -744,8 +744,20 @@ function awning(){const el=$('#awning');if(!el)return;const W=Math.max(320,el.cl
  const c=W/2,tk=.92,t=x=>c+(x-c)*tk,B='#a9c6e6',C='#f7f0e3',B2='#9cbbdd',C2='#ece3d2';const n=Math.ceil(W/s)+1;const x0s=-(n*s-W)/2;let slope='',val='',sh2='',top='';
  for(let i=0;i<n;i++){const a=x0s+i*s,b=a+s,dk=i%2===0;const sp=`M${t(a).toFixed(1)} 0H${t(b).toFixed(1)}L${b.toFixed(1)} ${sh}H${a.toFixed(1)}Z`;slope+=`<path d="${sp}" fill="${dk?B:C}"/>`;top+=`<path d="${sp}"/>`;
   const vp=`M${a.toFixed(1)} ${sh}H${b.toFixed(1)}V${sh+vh}A${r} ${r} 0 0 1 ${a.toFixed(1)} ${sh+vh}Z`;val+=`<path d="${vp}" fill="${dk?B2:C2}"/>`;sh2+=`<path d="${vp}"/>`}
- el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d4766" stop-opacity=".30"/><stop offset=".5" stop-color="#2d4766" stop-opacity=".05"/><stop offset=".85" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#2d4766" stop-opacity=".10"/></linearGradient><linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d4766" stop-opacity=".20"/><stop offset=".3" stop-color="#2d4766" stop-opacity="0"/><stop offset="1" stop-color="#2d4766" stop-opacity=".08"/></linearGradient><clipPath id="sc">${top}</clipPath><clipPath id="vc">${sh2}</clipPath><filter id="sf" x="-5%" y="-20%" width="110%" height="160%"><feGaussianBlur stdDeviation="${sm?3:4.5}"/></filter></defs>
- <g fill="#3a4a5c" opacity=".22" filter="url(#sf)" transform="translate(0 ${sm?6:9})">${sh2}</g>${slope}<rect x="0" y="0" width="${W}" height="${sh}" fill="url(#ag)" clip-path="url(#sc)"/><g clip-path="url(#sc)"><rect x="0" y="0" width="${W}" height="3" fill="#6f8fb3"/></g>${val}<rect x="0" y="${sh}" width="${W}" height="${vh+r}" fill="url(#vg)" clip-path="url(#vc)"/><rect x="0" y="${sh-2}" width="${W}" height="4" fill="#7d9cc2"/></svg>`}
+ let trim='';for(let i=0;i<n;i++){const a=x0s+i*s,b=a+s;trim+=`M${b.toFixed(1)} ${sh+vh}A${r} ${r} 0 0 1 ${a.toFixed(1)} ${sh+vh}`}
+ let fold='';for(let i=0;i<n;i++){const a=x0s+i*s,b=a+s;fold+=`<path d="M${t(a).toFixed(1)} 0H${t(b).toFixed(1)}L${b.toFixed(1)} ${sh}H${a.toFixed(1)}Z" fill="url(#fd)"/>`}
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><defs>
+ <linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d4766" stop-opacity=".26"/><stop offset=".45" stop-color="#2d4766" stop-opacity=".06"/><stop offset="1" stop-color="#2d4766" stop-opacity=".14"/></linearGradient>
+ <linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d4766" stop-opacity=".22"/><stop offset=".35" stop-color="#2d4766" stop-opacity=".02"/><stop offset="1" stop-color="#2d4766" stop-opacity=".12"/></linearGradient>
+ <linearGradient id="fd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2d4766" stop-opacity=".10"/><stop offset=".25" stop-color="#2d4766" stop-opacity="0"/><stop offset=".75" stop-color="#2d4766" stop-opacity="0"/><stop offset="1" stop-color="#2d4766" stop-opacity=".12"/></linearGradient>
+ <pattern id="wv" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 .5H3M.5 0V3" stroke="#5a4a3a" stroke-opacity=".055" stroke-width="1"/></pattern>
+ <filter id="gr" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" result="n"/><feColorMatrix type="matrix" values="0 0 0 0 .17  0 0 0 0 .21  0 0 0 0 .27  0 0 0 .9 -.32"/></filter>
+ <clipPath id="sc">${top}</clipPath><clipPath id="vc">${sh2}</clipPath><clipPath id="fc">${top}${sh2}</clipPath>
+ <filter id="sf" x="-5%" y="-20%" width="110%" height="160%"><feGaussianBlur stdDeviation="${sm?3:4.5}"/></filter></defs>
+ <g fill="#3a4a5c" opacity=".22" filter="url(#sf)" transform="translate(0 ${sm?6:9})">${sh2}</g>${slope}${fold}<rect x="0" y="0" width="${W}" height="${sh}" fill="url(#ag)" clip-path="url(#sc)"/><g clip-path="url(#sc)"><rect x="0" y="0" width="${W}" height="3" fill="#6f8fb3"/></g>${val}<rect x="0" y="${sh}" width="${W}" height="${vh+r}" fill="url(#vg)" clip-path="url(#vc)"/>
+ <g clip-path="url(#fc)"><rect width="${W}" height="${H}" fill="url(#wv)"/><rect width="${W}" height="${H}" filter="url(#gr)" opacity=".3"/></g>
+ <rect x="0" y="${sh-2}" width="${W}" height="4" fill="#7d9cc2"/><path d="M0 ${sh+6}H${W}" stroke="#4f6b8c" stroke-opacity=".45" stroke-width="1" stroke-dasharray="4 3"/>
+ <path d="${trim}" fill="none" stroke="#9c7a2e" stroke-width="${sm?4:5}" stroke-linejoin="round"/><path d="${trim}" fill="none" stroke="#d2ad57" stroke-width="${sm?2.4:3}" stroke-linejoin="round"/><path d="${trim}" fill="none" stroke="#f0d68e" stroke-width="1.2" stroke-dasharray="1.5 3" stroke-linecap="round" opacity=".9"/></svg>`}
 let awT;addEventListener('resize',()=>{clearTimeout(awT);awT=setTimeout(awning,120)});
 awning();render();initFirebase().then(ok=>{if(!ok)initSync()});
 }
