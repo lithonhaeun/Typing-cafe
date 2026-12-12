@@ -328,6 +328,14 @@ textarea.inp{min-height:260px;resize:vertical;font:15px/1.6 "Space Mono",monospa
 .zoom #fzL{font-size:11px;min-width:34px;text-align:center;color:var(--mute)}
 @media(max-width:760px){.hints{display:flex;justify-content:flex-end;padding-top:0;border-top:0}.hints .kb,.hints .grow{display:none}.zoom{margin:0;padding:0;border:0}}
 </style>
+<style>
+/* choice popup: shadows follow the post's menu colour */
+.mc.ch{box-shadow:8px 8px 0 var(--mc)}
+.ch .x{box-shadow:3px 3px 0 var(--mc)}
+.ch .mode{box-shadow:4px 4px 0 var(--mc)}
+.ch .sb.now{box-shadow:2px 2px 0 var(--mc)}
+@media(max-width:760px){.mc.ch{box-shadow:none}}
+</style>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -457,7 +465,7 @@ ov.addEventListener('mousedown',e=>{if(e.target===ov&&!D)closeModal()});
 let CP=null;
 function openChoice(id){const p=S.posts.find(x=>x.id===id);if(!p)return;CP=p;const g=prog(p);const m=p.mode||'follow';
  const startL=g.complete?'처음부터 다시':g.started?'이어서 치기':'시작하기';
- openModal(`<div class="mc sm"><div class="mh"><div><h2>${esc(p.title)}</h2><p class="mono">${esc(p.date)} · ${g.secs.length} sections${p.cats?.length?' · '+esc(p.cats.join(' › ')):''}</p></div><div style="display:flex;gap:10px;align-items:center"><button class="pill startp" style="--p:#fffacb" data-act="start" autofocus>${startL}</button><button class="x" data-act="close" aria-label="닫기">✕</button></div></div><hr class="rule">
+ openModal(`<div class="mc sm ch" style="--mc:${MCOL[menuOf(p)]}"><div class="mh"><div><h2>${esc(p.title)}</h2><p class="mono">${esc(p.date)} · ${g.secs.length} sections${p.cats?.length?' · '+esc(p.cats.join(' › ')):''}</p></div><div style="display:flex;gap:10px;align-items:center"><button class="pill startp" style="--p:#fffacb" data-act="start" autofocus>${startL}</button><button class="x" data-act="close" aria-label="닫기">✕</button></div></div><hr class="rule">
  <ol class="ch-toc">${g.secs.map((s,i)=>{const pr=p.prog?.[s.id];const now=g.started&&!g.complete&&i===g.cur;return`<li><button class="sb ${pr?.done?'done':now?'now':''}" data-act="startsec" data-k="${i}">${esc(s.title)}</button>${pr?.done?`<span class="ck mono">✓ ${pr.acc}%</span>`:''}</li>`}).join('')}</ol>
  <div class="c-foot"><span class="bar"><i style="width:${g.pct}%"></i></span><span class="mono">${g.pct}%${g.acc!=null?' · '+g.acc+'%':''}</span></div>
  <div class="modes">${Object.entries(MODES).map(([k,v])=>`<button class="mode" data-act="cmode" data-m="${k}" aria-pressed="${k===m}">${v[2]}</button>`).join('')}</div>
