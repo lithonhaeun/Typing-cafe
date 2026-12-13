@@ -336,6 +336,19 @@ textarea.inp{min-height:260px;resize:vertical;font:15px/1.6 "Space Mono",monospa
 .ch .sb.now{box-shadow:2px 2px 0 var(--mc)}
 @media(max-width:760px){.mc.ch{box-shadow:none}}
 </style>
+<style>
+/* category combobox */
+.cbx{position:relative}
+.cbx .inp{width:100%;padding-right:44px}
+.cbt{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;background:none;font-size:12px;cursor:pointer;color:var(--ink)}
+.cbl{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;margin:0;padding:4px 0;list-style:none;background:var(--bg);border:1.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);max-height:224px;overflow:auto}
+.cbl[hidden]{display:none}
+.cbo{padding:9px 14px;cursor:pointer;font-size:14px;line-height:1.4}
+.cbo b{background:#fffacb;font-weight:700}
+.cbo:hover,.cbo.on{background:var(--ink);color:var(--bg)}
+.cbo:hover b,.cbo.on b{background:none;color:inherit}
+.cbe{padding:9px 14px;font-size:13px;color:var(--mute)}
+</style>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -478,7 +491,7 @@ function renderSettings(first){const sc=ov.querySelector('.mc')?.parentElement?o
  const q=D.qn?` · ${D.qi}/${D.qn}`:'';
  const html=`<div class="mc"><div class="mh"><div><h2>${D.isNew?'새 타자연습 만들기':'내용 수정'}</h2><p class="mono">${D.isNew?'NEW ORDER':'EDIT'}${q} · 올린 글을 확인하고 메뉴를 정해요</p></div><button class="x" data-act="close" aria-label="닫기">✕</button></div>
  <div class="file"><b class="mono">.md</b><span class="grow mono">${esc(D.file)} · ${(D.size/1024).toFixed(1)} KB · ${secs.length} sections</span>${D.isNew?'':`<button data-act="repick" style="font-weight:500;min-height:36px">다른 파일로 바꾸기</button>`}</div>
- <div class="two"><div><label class="lab" for="fTitle">제목</label><input class="inp" id="fTitle" value="${esc(D.title)}" autocomplete="off"></div><div><label class="lab" for="fCat">카테고리 <span class="hand">› 로 나눠요</span></label><input class="inp" id="fCat" value="${esc(D.cats)}" list="catList" autocomplete="off" placeholder="MAJOR › Computer network"><datalist id="catList">${[...new Set(S.posts.map(p=>(p.cats||[]).join(' › ')).filter(Boolean))].map(c=>`<option value="${esc(c)}">`).join('')}</datalist></div></div>
+ <div class="two"><div><label class="lab" for="fTitle">제목</label><input class="inp" id="fTitle" value="${esc(D.title)}" autocomplete="off"></div><div><label class="lab" for="fCat">카테고리 <span class="hand">› 로 나눠요</span></label><div class="cbx"><input class="inp" id="fCat" value="${esc(D.cats)}" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="catBox" aria-expanded="false" placeholder="MAJOR › Computer network"><button type="button" class="cbt" data-act="catAll" aria-label="카테고리 목록 열기" title="만들어 둔 카테고리 보기">▼</button></div></div></div>
  <div><div class="lab">메뉴 고르기 <span class="hand">← 치는 만큼 한 잔이 만들어져요</span></div><div class="stks">${MENUS.map(m=>`<button class="stk-b" data-act="stk" data-s="${m[0]}" aria-pressed="${D.menu===m[0]}"><img src="${img(m[2][3])}" alt="">${m[1]}</button>`).join('')}</div>${(()=>{const m=menuDef(D.menu);return`<div class="stages" aria-label="진행도별 그림">${m[2].map((k,i)=>`${i?'<span class="ar">→</span>':''}<span class="stg"><img src="${img(k)}" alt=""><b>${m[3][i]}</b>${['0~25%','26~50%','51~99%','100%'][i]}</span>`).join('')}</div>`})()}</div>
  <div><div class="lab">연습할 섹션 <span class="hand">## 소제목으로 나눴어요</span></div><div class="secl">${secs.length?secs.map((s,i)=>{const off=D.disabled.has(s.id);const k=D.kw.filter(x=>s.text.includes(x)).length;return`<label><input type="checkbox" data-act="sec" data-id="${s.id}" ${off?'':'checked'}><span class="t ${off?'off':''}">${String(i+1).padStart(2,'0')}  ${esc(s.title)}</span><small class="mono">${off?'건너뜀':s.text.length.toLocaleString()+'자 · 핵심어 '+k}</small></label>`}).join(''):'<label><span class="t off">읽을 수 있는 본문이 없어요</span></label>'}</div></div>
  <div><div class="lab">핵심어 <span class="hand">굵은 글씨에서 자동으로 골랐어요</span></div><div class="kws">${D.kw.map((k,i)=>`<span class="pill" style="--p:${PAL[i%PAL.length]}">${esc(k)}<button data-act="kwdel" data-i="${i}" aria-label="${esc(k)} 지우기">✕</button></span>`).join('')}<input class="kwin" id="kwIn" placeholder="+ 추가하고 Enter" autocomplete="off"></div></div>
@@ -642,7 +655,32 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(
  case'guest':try{localStorage.setItem('typingcafe.welcomed','1')}catch(e){}closeModal();break;
  case'logout':if(FB.ready)FB.A.signOut(FB.auth).then(()=>toast('로그아웃했어요. 지금은 게스트예요'));break;
  case'drill':if(P&&P.drillSrc){const kws=P.post.kw||[];loadSection(P.si,{id:'drill',title:'틀린 문장 다시',text:P.drillSrc,code:[]})}break;
- case'resume':loadSection(P.si);break;}});
+ case'resume':loadSection(P.si);break;
+ case'catAll':{const bx=$('#catBox'),f=$('#fCat');if(bx&&!bx.hidden)hideCat();else{if(document.activeElement!==f)f?.focus();showCat(true)}}break;}});
+/*CBX*/
+/* category combobox: existing categories drop down under the field as you type */
+const CBX={i:-1,items:[]};
+function catOpts(){const s=new Set();for(const p of S.posts){const c=p.cats||[];for(let k=1;k<=c.length;k++)s.add(c.slice(0,k).join(' › '))}return[...s].sort((a,b)=>a.localeCompare(b,'ko'))}
+function catNorm(v){return v.split(/›|>|\//).map(x=>x.trim()).filter(Boolean).join(' › ').toLowerCase()}
+function catHl(o,q){if(!q)return esc(o);const i=o.toLowerCase().indexOf(q);return i<0?esc(o):esc(o.slice(0,i))+'<b>'+esc(o.slice(i,i+q.length))+'</b>'+esc(o.slice(i+q.length))}
+function showCat(all){const inp=$('#fCat');if(!inp)return;const wrap=inp.parentElement;let box=$('#catBox');
+ if(!box){box=document.createElement('ul');box.id='catBox';box.className='cbl';box.setAttribute('role','listbox');wrap.appendChild(box)}
+ const opts=catOpts(),q=all?'':catNorm(inp.value),m=q?opts.filter(o=>o.toLowerCase().includes(q)):opts;
+ CBX.items=m;CBX.i=-1;
+ box.innerHTML=!opts.length?'<li class="cbe">아직 만든 카테고리가 없어요 · 새로 적으면 돼요</li>':!m.length?'<li class="cbe">처음 쓰는 카테고리예요 · 이대로 새로 만들어져요</li>':m.map((o,k)=>`<li role="option" id="cbo${k}" class="cbo" data-k="${k}">${catHl(o,q)}</li>`).join('');
+ box.hidden=false;inp.setAttribute('aria-expanded','true');inp.removeAttribute('aria-activedescendant')}
+function hideCat(){const b=$('#catBox');if(b)b.hidden=true;$('#fCat')?.setAttribute('aria-expanded','false')}
+function markCat(){const b=$('#catBox');if(!b)return;b.querySelectorAll('.cbo').forEach((li,k)=>li.classList.toggle('on',k===CBX.i));const on=b.querySelector('.cbo.on');if(on){on.scrollIntoView({block:'nearest'});$('#fCat').setAttribute('aria-activedescendant',on.id)}}
+function pickCat(k){const o=CBX.items[k];const inp=$('#fCat');if(o==null||!inp)return;inp.value=o;if(D)D.cats=o;hideCat();inp.focus()}
+document.addEventListener('input',e=>{if(e.target.id==='fCat')showCat()});
+document.addEventListener('focusin',e=>{if(e.target.id==='fCat')showCat()});
+document.addEventListener('focusout',e=>{if(e.target.id==='fCat')setTimeout(()=>{if(document.activeElement?.id!=='fCat')hideCat()},120)});
+document.addEventListener('mousedown',e=>{if(e.target.closest?.('.cbt')){e.preventDefault();return}const o=e.target.closest?.('.cbo');if(o){e.preventDefault();pickCat(+o.dataset.k)}});
+document.addEventListener('keydown',e=>{if(e.target.id!=='fCat'||e.isComposing)return;const b=$('#catBox'),open=b&&!b.hidden;
+ if(e.key==='ArrowDown'){e.preventDefault();if(!open){showCat(true);return}if(CBX.items.length){CBX.i=(CBX.i+1)%CBX.items.length;markCat()}}
+ else if(e.key==='ArrowUp'&&open){e.preventDefault();if(CBX.items.length){CBX.i=(CBX.i-1+CBX.items.length)%CBX.items.length;markCat()}}
+ else if(e.key==='Enter'&&open&&CBX.i>=0){e.preventDefault();e.stopPropagation();pickCat(CBX.i)}
+ else if(e.key==='Escape'&&open){e.preventDefault();e.stopPropagation();hideCat()}},true);
 document.addEventListener('submit',e=>{if(e.target.id==='authF'){e.preventDefault();submitAuth(e.target)}});
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='fileIn'){readFiles(t.files);t.value=''}else if(t.dataset.act==='sec'&&D){t.checked?D.disabled.delete(t.dataset.id):D.disabled.add(t.dataset.id);keepFields();renderSettings()}});
 document.addEventListener('keydown',e=>{if(e.target.id==='kwIn'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();const v=e.target.value.trim();if(v&&!D.kw.includes(v)){D.kw.push(v);keepFields();renderSettings();setTimeout(()=>$('#kwIn')&&$('#kwIn').focus(),0)}return}
