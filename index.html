@@ -352,11 +352,11 @@ textarea.inp{min-height:260px;resize:vertical;font:15px/1.6 "Space Mono",monospa
 <style>
 /* signboard header (home): dark wood panel, raised cream lettering */
 .logo .sign{display:none}
-body:not(.prc) .top{padding:30px 16px 26px;background:#3d2a21 repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 2px,transparent 2px 7px)}
+body:not(.prc) .top{padding:30px 16px 26px;background:#ecdfc4}
 body:not(.prc) .logo .lgs{display:none}
 body:not(.prc) .logo .sign{display:inline-flex;flex-direction:column;align-items:center;gap:10px}
-.sg1{font:800 clamp(30px,4.2vw,50px)/1 Fraunces,"Noto Serif KR",serif;color:#ecdfc4;letter-spacing:.02em}
-body:not(.prc) .acct .who{color:#d8c8a8}
+.sg1{font:800 clamp(30px,4.2vw,50px)/1 Fraunces,"Noto Serif KR",serif;color:#3d2a21;letter-spacing:.02em}
+
 @media(max-width:760px){body:not(.prc) .top{padding:22px 12px 18px}}
 </style>
 <script>
@@ -812,9 +812,8 @@ function awning(){const el=$('#awning');if(!el)return;const W=Math.max(320,el.cl
  <clipPath id="sc">${top}</clipPath><clipPath id="fc">${top}<rect x="0" y="${sh}" width="${W}" height="${vh}"/></clipPath>
  <filter id="sf" x="-5%" y="-50%" width="110%" height="250%"><feGaussianBlur stdDeviation="${sm?3:5}"/></filter></defs>
  <rect x="0" y="${sh}" width="${W}" height="${vh}" fill="#2a1c15" opacity=".35" filter="url(#sf)" transform="translate(0 ${sm?5:8})"/>
- ${slope}${fold}<rect x="0" y="0" width="${W}" height="${sh}" fill="url(#ag)" clip-path="url(#sc)"/>
+ ${slope}
  <rect x="${f(L)}" y="0" width="${f(Rr-L)}" height="${sm?3:4}" fill="#2a1b14"/>${val}
- <g clip-path="url(#fc)"><rect width="${W}" height="${H}" fill="url(#wv)"/><rect width="${W}" height="${H}" filter="url(#gr)" opacity=".3"/></g>
  <rect x="0" y="${sh-1}" width="${W}" height="3" fill="#2a1b14" opacity=".85"/><rect x="0" y="${sh+vh-2}" width="${W}" height="2" fill="#2a1b14" opacity=".55"/></svg>`}
 let awT;addEventListener('resize',()=>{clearTimeout(awT);awT=setTimeout(awning,120)});
 awning();render();initFirebase().then(ok=>{if(!ok)initSync()});
