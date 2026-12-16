@@ -233,7 +233,7 @@ textarea.inp{min-height:260px;resize:vertical;font:15px/1.6 "Space Mono",monospa
 .c-foot{border-top:2px dotted var(--line)}
 .divd>i{border-top:2.5px dotted var(--ink)}
 .mc,.rc{overflow:hidden;padding-top:0}
-.mc::before,.rc::before{content:"";display:block;height:26px;margin:0 calc(-1*clamp(18px,4vw,40px)) 6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='26'%3E%3Cpath d='M0 0H28V12A14 14 0 0 1 0 12Z' fill='%239cbbdd'/%3E%3Cpath d='M28 0H56V12A14 14 0 0 1 28 12Z' fill='%23ece3d2'/%3E%3Crect width='56' height='3' fill='%237d9cc2'/%3E%3C/svg%3E") repeat-x 0 0/56px 26px}
+.mc::before,.rc::before{content:"";display:block;height:22px;margin:0 calc(-1*clamp(18px,4vw,40px)) 12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='22'%3E%3Crect width='18' height='22' fill='%234a3226'/%3E%3Crect x='18' width='18' height='22' fill='%23efe3c8'/%3E%3Crect width='36' height='3' fill='%232a1b14'/%3E%3C/svg%3E") repeat-x 0 0/36px 22px}
 .rc::before{margin:0 -26px 2px}
 .foot{justify-content:space-between}
 </style>
@@ -283,12 +283,12 @@ textarea.inp{min-height:260px;resize:vertical;font:15px/1.6 "Space Mono",monospa
 </style>
 <style>
 /* progress bars in the awning palette: pastel blue fill, striped blue for the section being typed */
-.bar>i{background:#a9c6e6}
-.seg .bar>i{background:#a9c6e6}
-.seg.on .bar>i{background:repeating-linear-gradient(-45deg,#9cbbdd 0 7px,#d4e3f3 7px 14px);background-size:20px 20px;animation:stripe 1.2s linear infinite}
+.bar>i{background:#4a3226}
+.seg .bar>i{background:#4a3226}
+.seg.on .bar>i{background:repeating-linear-gradient(-45deg,#4a3226 0 7px,#efe3c8 7px 14px);background-size:20px 20px;animation:stripe 1.2s linear infinite}
 @keyframes stripe{to{background-position:20px 0}}
 .seg.on small{color:var(--ink)}
-.pct{color:#5f80a8}
+.pct{color:#4a3226}
 </style>
 <style>
 /* shadows follow the chosen menu colour (--mc in practice, --sh on cards) */
